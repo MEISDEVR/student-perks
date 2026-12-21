@@ -366,7 +366,7 @@ footer { margin-top: 112px; background: var(--yellow); color: var(--on-color); b
 .vd.go { background: var(--mint); } .vd.wait { background: var(--yellow); } .vd.no { background: var(--tomato); color: #fff; }
 .tbl td a { color: var(--ink); }
 .tbl td small { color: var(--muted); }
-.plan { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+.plan { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
 .plan > div { position: relative; min-width: 0; padding: 18px 16px 16px; border: var(--bw) solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 4px 4px 0 var(--shadow); }
 .plan > div.key { background: var(--yellow); color: var(--on-color); }
 .plan .w { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
@@ -822,12 +822,13 @@ html.modal-open { overflow: hidden; }
   .sbox { flex: none; width: 44px; height: 44px; padding: 0; justify-content: center; }
   .sbox span, .sbox kbd { display: none; }
 }
-/* 手机：5 个栏目排一行 */
+/* 手机：6 个栏目排一行 */
 @media (max-width: 640px) {
-  .seg { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 999px; }
+  .seg { grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 999px; }
   .seg a { padding: 8px 0; font-size: 12px; letter-spacing: -.02em; }
+  .seg:has(> a:nth-child(6)) a { font-size: 11.5px; letter-spacing: -.05em; }
 }
-@media (max-width: 360px) { .seg a { font-size: 11px; } }
+@media (max-width: 360px) { .seg a, .seg:has(> a:nth-child(6)) a { font-size: 10.5px; } }
 
 /* 折叠专栏（穷鬼专区 · 开户）：<details class="fold">，链接到里面的锚点时 nav.js 自动展开 */
 .fold { margin-top: 18px; border: var(--bw) solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 4px 4px 0 var(--shadow); }
@@ -866,3 +867,24 @@ html.modal-open { overflow: hidden; }
   .pv-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .pv-shop img { width: 60px; height: 60px; }
 }
+
+/* ---------- 工作与生活 · 兼职卡（life.html）：data-expire 到截止日自动下架 ---------- */
+.jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.jobs + .jobs, .sec + .sec .jobs { margin-top: 0; }
+.job .card-head h3 { font-size: 19px; }
+.job .st { flex: none; }
+.job .where { color: var(--muted); font-size: 13px; }
+.jf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 2px 0 0; padding: 12px 0; border-block: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+.jf div { min-width: 0; }
+.jf dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.jf dd { margin: 2px 0 0; font-weight: 800; font-size: 15px; line-height: 1.35; }
+.jf dd.na { font-weight: 500; color: var(--muted); }
+.jf dd .muted { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.job .src { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.job .cd { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--mint); color: #141414; font: 500 11px var(--font-mono); white-space: nowrap; }
+.job .cd:empty { display: none; }
+.job .cd.hot { background: var(--tomato); color: #fff; }
+@media (max-width: 1080px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .jobs { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+/* 这一组岗位都过期下架后，显示空状态，不留空白 */
+.jobs:not(:has(.job:not([hidden])))::before { content: "这一批岗位已到期下架，新一批整理好会更新在这里，也会发到微信群。"; grid-column: 1 / -1; padding: 22px; border: var(--bw) dashed var(--line); border-radius: var(--r); color: var(--muted); }
