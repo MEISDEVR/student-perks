@@ -290,7 +290,7 @@ ACCT_BTN = ('<a class="acct" href="account.html" aria-label="登录"><svg width=
             '<path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>登录</span></a>') if AUTH_ON else ""
 SEARCH_BOX += ACCT_BTN
 PAGE_LABEL = {"index.html": "实时羊毛", "perks.html": "学生优惠", "budget.html": "穷鬼专区", "black-friday.html": "英国黑五",
-              "bicester.html": "比斯特专区"}
+              "bicester.html": "比斯特专区", "life.html": "工作与生活"}
 ITEM_CLASS = {"ticket", "card", "row", "tl", "tip", "bc", "route", "cat"}
 CHILD_OF = {"stack", "plan"}  # 这些容器的直接子元素算一张卡
 TITLE_TAGS = {"h3", "h4", "summary", "th"}
@@ -411,7 +411,7 @@ src = src.replace("{{perks_total}}", str(len(deals))).replace("{{perks_free}}", 
 src = drop_expired(src).replace("<footer", JOIN + "<footer", 1)
 src = src.replace("</head>", SHARE_HEAD + ANALYTICS + "</head>", 1).replace("{{search}}", SEARCH_BOX).replace("</body>", SEARCH_JS + "</body>", 1)
 open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(src)
-EXTRA_PAGES = ["budget.html", "black-friday.html", "bicester.html"]
+EXTRA_PAGES = ["budget.html", "black-friday.html", "bicester.html", "life.html"]
 for name in EXTRA_PAGES:
     src = open(os.path.join(ROOT, name), encoding="utf-8").read()
     src = re.sub(r"\{\{weekly:(\w+)\}\}", lambda m: "".join(wticket(w) for w in WEEKLY if w["tag"] == m.group(1) and not expired(w, 14)), src)
